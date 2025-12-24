@@ -1,9 +1,57 @@
-# Python
+# ============================================
+# CRITICAL - NEVER PUSH THESE TO GITHUB
+# ============================================
+
+# Environment variables (contains passwords, API keys, secrets)
+.env
+.env.local
+.env.*.local
+*.env
+
+# Virtual Environment (large, unnecessary, machine-specific)
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Virtual environment folders inside InventorySystem (but keep Django project files)
+InventorySystem/Scripts/
+InventorySystem/Lib/
+InventorySystem/Include/
+InventorySystem/pyvenv.cfg
+
+# Database files (contains sensitive data)
+db.sqlite3
+db.sqlite3-journal
+*.db
+*.sqlite
+*.sqlite3
+
+# Secret keys and sensitive configuration
+local_settings.py
+secrets.json
+config.ini
+
+# ============================================
+# IMPORTANT - Should not be pushed
+# ============================================
+
+# Python cache and compiled files
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
+
+# Django specific
+*.log
+/media
+/staticfiles
+/static
+
+# Build and distribution files
 build/
 develop-eggs/
 dist/
@@ -20,29 +68,9 @@ wheels/
 .installed.cfg
 *.egg
 
-# Virtual Environment
-venv/
-env/
-ENV/
-env.bak/
-venv.bak/
-InventorySystem/  # Your virtual environment folder
-
-# Django
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
-/media
-/staticfiles
-/static
-
-# Environment variables
-.env
-.env.local
-.env.*.local
-
-# IDE
+# ============================================
+# IDE and Editor files
+# ============================================
 .vscode/
 .idea/
 *.swp
@@ -50,12 +78,18 @@ db.sqlite3-journal
 *~
 .DS_Store
 
-# Testing
+# ============================================
+# Testing and Coverage
+# ============================================
 .coverage
 htmlcov/
 .pytest_cache/
 .tox/
+.nox/
 
+# ============================================
+# Other
+# ============================================
 # Jupyter Notebook
 .ipynb_checkpoints
 
@@ -83,4 +117,3 @@ celerybeat.pid
 .mypy_cache/
 .dmypy.json
 dmypy.json
-
